@@ -89,7 +89,7 @@ Na telefonu: u browseru *Dodaj na početni ekran* → ponaša se kao aplikacija.
 ---
 
 ## Pravne napomene (proveriti sa Steuerberater-om)
-- Napomena na računu: *„Gemäß § 4 Nr. 14 lit. a UStG wird keine Umsatzsteuer erhoben“*. Važi za tretmane po **lekarskom nalogu (Verordnung)**. Za usluge bez naloga (wellness, prevencija bez naloga) može da važi PDV. Zato aplikacija upozorava kad račun nema datum Verordnung-a.
+- Napomena na računu: *„Umsatzsteuerfrei gemäß § 4 Nr. 14 Buchst. a UStG (heilberufliche Leistung).“*. Važi za tretmane po **lekarskom nalogu (Verordnung)**. Za usluge bez naloga (wellness, prevencija bez naloga) može da važi PDV. Zato aplikacija upozorava kad račun nema datum Verordnung-a.
 - Obaveza e-računa (E-Rechnung) za izdavanje **ne važi** za poreski oslobođene tretmane (§ 4 Nr. 8–29 UStG) i za račune privatnim licima. PDF je dovoljan.
 - Čuvanje: račune čuvati **najmanje 10 godina**. Poslate račune ne brisati nego stornirati. *Rechnung löschen* je samo za probne/pogrešne račune koji nikad nisu poslati.
 - GDPR: podaci su šifrovani pre slanja (GitHub vidi samo šifrovan tekst). Upiši ovaj program u Verzeichnis von Verarbeitungstätigkeiten prakse. Fontovi su ugrađeni (nema Google Fonts).

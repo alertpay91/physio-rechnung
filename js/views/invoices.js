@@ -3,7 +3,7 @@
 import * as V from '../vault.js';
 import * as M from '../model.js';
 import { t, locale, monthName } from '../i18n.js';
-import { $, $$, on, toast, dialog, confirmBox, busy, download, openBlob, share, canShareFiles, icon } from '../ui.js';
+import { $, $$, on, toast, dialog, confirmBox, busy, download, openBlob, printBlob, share, canShareFiles, icon } from '../ui.js';
 import { esc, dmy, fmtMoney, parseMoney, moneyInput, todayISO, addDays, clone, toISO, parseISO, stableStringify } from '../util.js';
 import { invoiceDoc, reminderDoc, pdfBlob, pdfName } from '../pdf.js';
 import { makeZip } from '../zip.js';
@@ -88,14 +88,18 @@ export function invoiceList(view, arg, query) {
 
 async function pdfActions(doc, name, title, onShare) {
   const blob = await busy(t('pdf_creating'), () => pdfBlob(doc));
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches; // telefon/tablet: štampa ide kroz „Podeli“ ili otvoren PDF
   const r = await dialog({
     title,
     body: `<p class="muted small">${esc(name)}</p><div class="actions col">
-      <button class="btn primary" data-p="open">${icon('pdf')} ${t('pdf_open')}</button>
+      ${touch ? '' : `<button class="btn primary" data-p="print">${icon('print')} ${t('pdf_print')}</button>`}
+      <button class="btn${touch ? ' primary' : ''}" data-p="open">${icon('pdf')} ${t(touch ? 'pdf_open' : 'pdf_view')}</button>
       ${canShareFiles() ? `<button class="btn" data-p="share">${icon('share')} ${t('pdf_share')}</button>` : ''}
-      <button class="btn" data-p="dl">${icon('download')} ${t('pdf_download')}</button></div>`,
+      <button class="btn" data-p="dl">${icon('download')} ${t('pdf_download')}</button></div>
+      <div class="hint warn" id="noPrint" role="alert" hidden>${t('pdf_print_blocked')}</div>`,
     ok: t('close'), cancel: false,
     onOpen: (m) => on(m, '[data-p]', 'click', (e, b) => {
+      if (b.dataset.p === 'print' && !printBlob(blob, name)) $('#noPrint', m).hidden = false;
       if (b.dataset.p === 'open') openBlob(blob, name);
       if (b.dataset.p === 'share') { share(blob, name, title); onShare?.(); }
       if (b.dataset.p === 'dl') download(blob, name);

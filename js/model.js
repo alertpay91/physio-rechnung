@@ -9,12 +9,15 @@ import {
 export const SCHEMA = 1;
 export const COLLECTIONS = ['services', 'patients', 'invoices'];
 
+// Prethodni početni tekst poreske napomene; migrate() ga menja novim samo ako ga korisnik nije sam menjao.
+const OLD_TAX_NOTE = 'Gemäß § 4 Nr. 14 lit. a UStG wird keine Umsatzsteuer erhoben (steuerfreie heilberufliche Leistung).';
+
 export const DEFAULT_PRAXIS = {
   name: '', title: 'Staatlich examinierter Physiotherapeut',
   street: '', plz: '', city: '', phone: '', email: '',
   steuernummer: '', iban: '', bic: '', bank: '', bankHolder: '',
   paymentDays: 14,
-  taxNote: 'Gemäß § 4 Nr. 14 lit. a UStG wird keine Umsatzsteuer erhoben (steuerfreie heilberufliche Leistung).',
+  taxNote: 'Umsatzsteuerfrei gemäß § 4 Nr. 14 Buchst. a UStG (heilberufliche Leistung).',
   introText: 'Für die im Rahmen der ärztlichen Verordnung vom {verordnung} erbrachten physiotherapeutischen Leistungen stelle ich Ihnen folgende Positionen in Rechnung:',
   introNoPresc: 'Für die erbrachten physiotherapeutischen Leistungen stelle ich Ihnen folgende Positionen in Rechnung:',
   closing: 'Vielen Dank für das entgegengebrachte Vertrauen.',
@@ -98,6 +101,7 @@ export function migrate(db) {
   db.schema = db.schema || SCHEMA;
   if (db.schema > SCHEMA) throw new Error('Daten stammen aus einer neueren Programmversion. Bitte Seite neu laden.');
   db.praxis = { ...DEFAULT_PRAXIS, ...(db.praxis || {}) };
+  if (norm(db.praxis.taxNote) === OLD_TAX_NOTE) db.praxis.taxNote = DEFAULT_PRAXIS.taxNote;
   if (!Array.isArray(db.praxis.diagnoses)) db.praxis.diagnoses = [...DIAG_SEED];
   if (!Array.isArray(db.praxis.doctors)) db.praxis.doctors = [];
   for (const c of COLLECTIONS) db[c] = Array.isArray(db[c]) ? db[c] : [];

@@ -52,7 +52,8 @@ const DE = {
   invoices_sub: 'Alle Rechnungen. Zeitraum wählen und für das Steuerbüro als CSV oder ZIP (alle PDFs) herunterladen.',
   period: 'Zeitraum', all: 'Alle', status: 'Status', search: 'Suche', search_ph: 'Name, Einrichtung oder Rechnungsnummer',
   none_sel: 'Keine Rechnungen für diese Auswahl.', count_sum: '{n} Rechnungen · berechnet {s} €', csv: 'CSV (Excel)', zip_pdfs: 'Alle PDFs als ZIP ({n})',
-  pdf_creating: 'PDF wird erstellt …', pdf_open: 'PDF ansehen / drucken', pdf_share: 'Senden / teilen', pdf_download: 'Herunterladen', pdf: 'PDF',
+  pdf_creating: 'PDF wird erstellt …', pdf_open: 'PDF ansehen / drucken', pdf_view: 'PDF ansehen', pdf_print: 'Drucken',
+  pdf_print_blocked: 'Dieser Browser lädt PDFs herunter, statt sie zu öffnen. Deshalb kann hier nicht direkt gedruckt werden. In Chrome: Einstellungen → Datenschutz und Sicherheit → Website-Einstellungen → Weitere Inhaltseinstellungen → PDF-Dokumente → „PDFs in Chrome öffnen“. In Edge: Einstellungen → nach „PDF“ suchen → „PDF-Dateien immer herunterladen“ ausschalten. Danach diese Seite neu laden.', pdf_share: 'Senden / teilen', pdf_download: 'Herunterladen', pdf: 'PDF',
   draft_p: '(Entwurf)', not_found: 'Nicht gefunden.',
 
   invoice: 'Rechnung', storno_invoice: 'Stornorechnung', storno_of: 'Stornorechnung zu Rechnung Nr. {n}.', cancelled_by: 'Storniert durch Stornorechnung Nr. {n}.', open_link: 'öffnen',
@@ -234,7 +235,8 @@ const SR = {
   invoices_sub: 'Svi računi. Izaberi period i preuzmi CSV ili ZIP (svi PDF-ovi) za knjigovođu.',
   period: 'Period', all: 'Svi', status: 'Status', search: 'Pretraga', search_ph: 'Ime, ustanova ili broj računa',
   none_sel: 'Nema računa za ovaj izbor.', count_sum: '{n} računa · fakturisano {s} €', csv: 'CSV (Excel)', zip_pdfs: 'Svi PDF-ovi kao ZIP ({n})',
-  pdf_creating: 'Pravi se PDF …', pdf_open: 'Otvori / štampaj PDF', pdf_share: 'Pošalji / podeli', pdf_download: 'Preuzmi', pdf: 'PDF',
+  pdf_creating: 'Pravi se PDF …', pdf_open: 'Otvori / štampaj PDF', pdf_view: 'Otvori PDF', pdf_print: 'Štampaj',
+  pdf_print_blocked: 'Ovaj browser preuzima PDF umesto da ga otvori, zato ne može direktno da se štampa. U Chrome-u: Podešavanja → Privatnost i bezbednost → Podešavanja sajta → Dodatna podešavanja sadržaja → PDF dokumenti → „Otvaraj PDF-ove u Chrome-u“. U Edge-u: Podešavanja → potraži „PDF“ → isključi „Uvek preuzimaj PDF datoteke“. Zatim ponovo učitaj ovu stranicu.', pdf_share: 'Pošalji / podeli', pdf_download: 'Preuzmi', pdf: 'PDF',
   draft_p: '(nacrt)', not_found: 'Nije pronađeno.',
 
   invoice: 'Račun', storno_invoice: 'Storno račun', storno_of: 'Storno račun za račun br. {n}.', cancelled_by: 'Storniran storno računom br. {n}.', open_link: 'otvori',

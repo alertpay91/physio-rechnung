@@ -77,6 +77,26 @@ export function openBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 300_000);
 }
 
+// Štampa direktno iz aplikacije (skriveni iframe). Vraća false ako browser ne ume da prikaže PDF,
+// npr. kad je u njemu uključeno „preuzmi PDF umesto otvaranja“.
+export const canPrintPdf = () => navigator.pdfViewerEnabled !== false;
+export function printBlob(blob, name) {
+  if (!canPrintPdf()) return false;
+  $('#printFrame')?.remove();
+  const url = URL.createObjectURL(blob);
+  const f = document.createElement('iframe');
+  f.id = 'printFrame';
+  f.setAttribute('aria-hidden', 'true');
+  f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+  f.onload = () => setTimeout(() => {
+    try { f.contentWindow.focus(); f.contentWindow.print(); } catch { openBlob(blob, name); }
+  }, 300);
+  f.src = url;
+  document.body.appendChild(f);
+  setTimeout(() => URL.revokeObjectURL(url), 300_000);
+  return true;
+}
+
 export async function share(blob, name, title) {
   const file = new File([blob], name, { type: blob.type });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -108,6 +128,7 @@ const ICONS = {
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
   cloud: '<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  print: '<path d="M6 9V3h12v6M6 18H3V9h18v9h-3"/><path d="M6 14h12v7H6z"/>',
   pdf: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 15h6"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
   download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',

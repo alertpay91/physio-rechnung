@@ -267,3 +267,13 @@ test('introTemplate: fixed date typed into intro becomes {verordnung} again', ()
   const out = M.introFor({ introText: fixed, introNoPresc: 'x' }, { kind: 'invoice', prescriptionDate: '2026-10-15' });
   assert.match(out, /Verordnung vom 15\.10\.2026 erbrachten/);
 });
+
+test('migrate: stara početna poreska napomena -> Buchst. a, a svoju napomenu korisnika ne dira', () => {
+  const old = 'Gemäß § 4 Nr. 14 lit. a UStG wird keine Umsatzsteuer erhoben (steuerfreie heilberufliche Leistung).';
+  const snap = { praxis: { taxNote: old } };
+  const db = M.migrate({ praxis: { taxNote: old }, invoices: [{ id: 'x', snapshot: snap }] });
+  assert.equal(db.praxis.taxNote, M.DEFAULT_PRAXIS.taxNote);
+  assert.match(db.praxis.taxNote, /Buchst\. a UStG/);
+  assert.equal(db.invoices[0].snapshot.praxis.taxNote, old); // izdati računi ostaju kakvi jesu
+  assert.equal(M.migrate({ praxis: { taxNote: 'Moj tekst lit. a' } }).praxis.taxNote, 'Moj tekst lit. a');
+});
